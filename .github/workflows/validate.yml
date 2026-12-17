@@ -1,0 +1,30 @@
+name: Validate pcb-design skill
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate frontmatter, rules, cross-references and budgets
+        run: python tools/validate_skill.py --write-index
+
+      - name: Check rule index is up to date
+        run: git diff --exit-code -- pcb-design/references/rule-index.md
+
+      - name: Print rule/file metrics
+        run: python tools/skill_metrics.py

@@ -1,0 +1,18 @@
+{
+  "buck-symptom-review": {
+    "A": "baseline",
+    "B": "skill"
+  },
+  "current-capacity-method": {
+    "A": "skill",
+    "B": "baseline"
+  },
+  "mains-isolation-boundary": {
+    "A": "skill",
+    "B": "baseline"
+  },
+  "crystal-rc-layout": {
+    "A": "baseline",
+    "B": "skill"
+  }
+}
