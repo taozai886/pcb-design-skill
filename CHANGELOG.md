@@ -6,7 +6,7 @@
 
 - **README 改为 Agent 通用**：先写“让 Agent 安装”（可直接复制给 Agent 的自安装提示、Claude Code / Codex / GitHub Copilot 的官方 skills 目录约定、手动安装与无自动 skill 机制的 fallback），再写“这个 skill 可以做什么”（五类用法、覆盖领域、依据与边界）。不再以特定运行时命名安装方式和入口。
 - 新增可与官方文档对照的兼容性说明；诚实标明仅在真实 Agent 运行环境完成过加载/smoke，其他客户端未逐一实机测试。
-- 发布物重命名去掉运行时前缀：可安装 bundle 为 `pcb-design-1.0.1.zip`，完整源包为 `pcb-design-skill-v1.0.1.zip`；`tools/build_dist.py` 与 Release 资产同步。旧 v1.0.0 资产保留作为历史版本。
+- 发布物重命名去掉运行时前缀：可安装 bundle 为 `pcb-design-1.0.1.zip`，完整源包为 `pcb-design-skill-v1.0.1.zip`；`tools/build_dist.py` 与 Release 资产同步。旧 v1.0.0 Release 已撤下（tag/commit 历史保留），避免带运行时前缀的旧资产名称继续出现在 Releases 页。
 - 没有新增/修改规则、评分或 smoke 数据；`VALIDATION.md` 记录复验结果。
 
 ## v1.0.0 — 2026-12-17
@@ -55,4 +55,4 @@
 - 公开仓库：<https://github.com/taozai886/pcb-design-skill>（Public，MIT）。
 - 新增 `.github/workflows/validate.yml`：push/PR 时以 Python 3.12 重跑 `tools/validate_skill.py --write-index`、确认 `rule-index.md` 无 diff、打印规则统计。
 - 新增 MIT [`LICENSE`](LICENSE)、`.gitignore`、`.gitattributes`；README 的安装/克隆/Releases 链接已改为仓库通用写法；个人本机路径已从公开文档与研究中清理，参考书原始抽取文本和临时解密依赖不随仓库分发。
-- GitHub Release `v1.0.0` 附带可安装的 `pcb-design-1.0.0.dsh-skill.zip` 与完整源包 `pcb-design-skill-v1.0.0.zip`。
+- GitHub Release `v1.0.0` 曾附带可安装的 `pcb-design-1.0.0.dsh-skill.zip` 与完整源包 `pcb-design-skill-v1.0.0.zip`；v1.0.1 起由通用命名的 Release 取代，v1.0.0 tag 保留为历史。
