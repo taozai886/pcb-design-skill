@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 TOP = f"pcb-design-skill-v{VERSION}"
 ZIP_DATE = (2026, 12, 18, 0, 0, 0)
 

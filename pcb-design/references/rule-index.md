@@ -15,7 +15,7 @@
 | CLK | clocks-crystals.md | 10 | P0 0 / P1 9 / P2 1 | 01–10 |
 | CUR | current-vias.md | 10 | P0 1 / P1 9 / P2 0 | 01–10 |
 | PDN | decoupling-pdn.md | 10 | P0 0 / P1 9 / P2 1 | 01–10 |
-| DFM | dfm-fabrication.md | 10 | P0 1 / P1 9 / P2 0 | 01–10 |
+| DFM | dfm-fabrication.md | 11 | P0 1 / P1 10 / P2 0 | 01–11 |
 | PKG | footprints-packages.md | 9 | P0 4 / P1 5 / P2 0 | 01–09 |
 | EMC | grounding-emc.md | 9 | P0 0 / P1 9 / P2 0 | 01–09 |
 | HSI | highspeed-differential.md | 10 | P0 1 / P1 9 / P2 0 | 01–04, 06–07, 09–12 |

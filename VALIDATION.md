@@ -1,8 +1,8 @@
-# 验证记录（pcb-design.skill v1.0.1）
+# 验证记录（pcb-design.skill v1.1.0）
 
-> 验证日期：2026-12-17（规则与加载/冒烟） · 复验：2026-12-18（v1.0.1 文档与分发修订） · 验证对象：`pcb-design/`
+> 验证日期：2026-12-17（规则与加载/冒烟） · 复验：2026-12-18（v1.1.0 规则补充） · 验证对象：`pcb-design/`
 > 结论分两层：**静态/加载验证通过**；**工程正确性不由本文件证明**——正式 baseline/skill 多模型评测、holdout、真人 PCB 专家复核尚未完成（见文末）。
-> v1.0.1 仅更新 Agent 通用 README、发布物命名与安装说明；23 册规则正文、ID、评分与 smoke 数据均未改动，静态 QA 于 2026-12-18 复验通过。
+> v1.1.0 在 v1.0.1 基础上补强 `DFM-05`（丝印碰撞与可读性）并新增 `DFM-11`（焊盘安全距离）；规则总数 230（P1 187），23 册分册结构不变。v1.1.0 的静态 QA 与 DSH 加载复验通过；smoke 数据来自 v1.0.0，未重跑。
 
 ## 1. 自动化静态 QA
 
@@ -13,26 +13,26 @@ python tools/validate_skill.py --write-index
 python tools/skill_metrics.py
 ```
 
-结果：**`Skill QA: PASS | rules=229 | errors=0 | warnings=13`**
+结果：**`Skill QA: PASS | rules=230 | errors=0 | warnings=14`**
 
 - 检查内容：frontmatter `name` / `description` 规范化长度≤500、`SKILL.md` 渲染预算<8,192、规则标题严格 `### PREFIX-NN [P0|P1|P2] 标题`、ID 全局唯一、每条规则含适用/规则/验证提示、P0 比例、规则分册字符预算、引用 ID 是否已定义、Markdown 相对链接、占位文本、必需资源文件。
 - 0 errors：无重复规则 ID、无悬空规则 ID、无坏链接、无未完成占位、frontmatter 有效。
-- 13 warnings：全部为部分分册字符数接近 7,400（7,039–7,363）的建议提示；**无其他类别 warning**。
+- 14 warnings：全部为部分分册字符数接近 7,400（7,039–7,366）的建议提示；**无其他类别 warning**。
 - 重新生成 `references/rule-index.md`：4,150 字符（前缀→分册映射 + P0 红线速查，非规则正文）。
 
 | 指标 | 结果 |
 |---|---:|
 | 规则分册 | 23 |
-| 规则总数 | 229（P0 37 / P1 186 / P2 6） |
-| 规则正文总字符数 | 161,995 |
-| 单册字符数范围 | 6,408–7,363（均 ≤7,400 硬预算） |
-| `SKILL.md` | 5,282 字符 / 45 行 |
+| 规则总数 | 230（P0 37 / P1 187 / P2 6） |
+| 规则正文总字符数 | 162,953 |
+| 单册字符数范围 | 6,408–7,366（均 ≤7,400 硬预算） |
+| `SKILL.md` | 5,294 字符 / 45 行 |
 | `description` | 412/500 字符（中英双语触发词；无截断） |
 | `references/sources.md` | 4,675 字符 |
 | `references/rule-index.md` | 4,150 字符 |
 | 模板 `assets/templates/layout-review-report.md` | 2,539 字节；可复制填写 |
-| 安装 bundle 文件 / 字节 | 27 / 386,880 |
-| `SKILL.md` SHA-256 | `15ecfaffae95e211f2e3b8c934c03047cd846d2b799552faed320fe77abfb923` |
+| 安装 bundle 文件 / 字节 | 27 / 388,763 |
+| `SKILL.md` SHA-256 | `86395a61b98a98e931a889ca47cd0cff3453002797a30cfc5742958edb6399c5` |
 
 > 校验器是仓库维护工具，不是客户端加载器；真正的格式/加载验证见下节（记录于 v1.0.0 的参考运行环境）。
 
@@ -54,7 +54,7 @@ python tools/skill_metrics.py
 - 用户提供的两本书均作为校准依据：ADI《PCB设计秘籍》（PDF 页引用）、Brooks & Adam (2021)（章节/印页）。Lead 做阅读地图 `research/books/BOOK-NOTES.md`；关键误区/数值均保留条件（详见 `sources.md`、各册 `边界`）。
 - 标准官方入口核验 2026-12-17：`research/standards-URLs.md` 记录 URL、要点、撤回/未核验项；**未读付费标准全文、无条款/表/限值**，安全规则明确要求持证人员、认可实验室与认证机构确认。
 - 交叉引用修正：如 EMC 重编号后 `grounding-emc` 的 EMC-14/17 同步；HSI 并入后无悬空 HSI-05/08 引用；`power-converters` 最终压缩由 Lead 完成；规则索引从标题自动生成，避免手工漂移。
-- `tools/validate_skill.py` 的规则卡提示检查：229 条规则均同时包含“适用”“规则”与验证/检查/评审词；P0 占 16.2%（37/229），不存在 P0 通胀。
+- `tools/validate_skill.py` 的规则卡提示检查：230 条规则均同时包含“适用”“规则”与验证/检查/评审词；P0 占 16.1%（37/230），不存在 P0 通胀。
 - 已知文本边界：书页来自用户提供 PDF 的抽取文本（OCR/印次差异需用原书章节主题复核）；部分安全/标准族未取得官方直接页，已标待核验，不得当现行限值。
 
 ## 4. 评测状态

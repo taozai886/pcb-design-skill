@@ -51,7 +51,7 @@ description: "Use for PCB layout and board-level physical design: placement/floo
 | 接地/回流、AGND/PGND/DGND、机壳、屏蔽、线缆共模 | `grounding-emc.md` | `io-esd-emi.md`、`analog-mixed-signal.md`、`stackup-return.md` |
 | 接口 ESD/TVS、I/O 滤波、防护顺序、EMI | `io-esd-emi.md` | `grounding-emc.md`、`placement.md`、`mechanical-connectors.md` |
 | 安规/高压/隔离/爬电/电池/储能/保险 | `safety-isolation.md` | `grounding-emc.md`、`stackup-return.md`、`placement.md` |
-| 板厂工艺/阻焊/拼板/分板/焊接/测试点/首件 | `dfm-fabrication.md`、`assembly-testability.md` | `footprints-packages.md`、`routing-basics.md` |
+| 板厂工艺/丝印碰撞/焊盘安全距离/阻焊/拼板/分板/焊接/测试点/首件 | `dfm-fabrication.md`、`assembly-testability.md` | `footprints-packages.md`、`routing-basics.md` |
 | 封装/焊盘/细间距/BGA/QFN/E-Pad/Pin1/替代料 | `footprints-packages.md` | `assembly-testability.md`、`dfm-fabrication.md`、`thermal-layout.md` |
 | 布局评审、预投产、调试、故障定位 | `verification-review.md` | 先读索引与本分册，再按本板实际模块从本表选 2–4 个领域分册；按需 `priority-conflicts.md`、`myths-redteam.md`、模板 |
 | 从原理图提取布局约束、保护顺序、未用脚 | `circuit-triggers.md` | 对应领域分册 |

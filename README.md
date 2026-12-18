@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **把 PCB 布局从“凭经验泛泛而谈”变成可判定、带条件/例外/验证/反例的规则审查。**
-> v1.0.1 · 23 份规则分册 · 229 条规则 · 纯 Markdown + 标准 `SKILL.md` 目录结构 · 不绑定特定 Agent 运行时 · [MIT](LICENSE)
+> v1.1.0 · 23 份规则分册 · 230 条规则 · 纯 Markdown + 标准 `SKILL.md` 目录结构 · 不绑定特定 Agent 运行时 · [MIT](LICENSE)
 
 ---
 
@@ -18,7 +18,7 @@
 请从 GitHub 安装并启用 pcb-design skill：
 https://github.com/taozai886/pcb-design-skill
 
-1. 浅克隆仓库到临时目录（或下载最新 Release 里的 pcb-design-1.0.1.zip 并解压）；
+1. 浅克隆仓库到临时目录（或下载最新 Release 里的 pcb-design-1.1.0.zip 并解压）；
    只需要其中的 pcb-design/ 目录。
 2. 把 pcb-design/ 放到你会自动发现的 skills 根，目录名保持 pcb-design（内含 SKILL.md）：
    - Claude Code：~/.claude/skills/pcb-design/（个人）或 <项目>/.claude/skills/pcb-design/（项目）
@@ -54,8 +54,8 @@ cp -R pcb-design ~/.agents/skills/pcb-design
 
 ### 1.3 下载压缩包安装
 
-- [Releases](https://github.com/taozai886/pcb-design-skill/releases/latest) 里的 **`pcb-design-1.0.1.zip`**：只需安装 skill 时下载这个，解压后得到 `pcb-design/`，按上面的目录约定放进去。
-- **`pcb-design-skill-v1.0.1.zip`**：完整源包，包含 skill、评测、研究底稿、工具和全部文档。只想使用 skill 的话不需要它。
+- [Releases](https://github.com/taozai886/pcb-design-skill/releases/latest) 里的 **`pcb-design-1.1.0.zip`**：只需安装 skill 时下载这个，解压后得到 `pcb-design/`，按上面的目录约定放进去。
+- **`pcb-design-skill-v1.1.0.zip`**：完整源包，包含 skill、评测、研究底稿、工具和全部文档。只想使用 skill 的话不需要它。
 
 ### 1.4 各 Agent 的目录约定
 
@@ -100,12 +100,12 @@ cp -R pcb-design ~/.agents/skills/pcb-design
 - **电源与热**：DC-DC/LDO 热回路、SW、电感、反馈/Kelvin/远端 sense、去耦与 PDN、层电容、热阻/结温/铜面积/热过孔/气流、走线与过孔载流/压降/温升、熔断边界。
 - **EMC / ESD / 安规**：回流路径、地策略、AGND/PGND/DGND、机壳/屏蔽/线缆共模、接口 TVS/滤波顺序、入口保护区、ESD 端口与结构、辐射与预兼容、隔离/高压边界。
 - **RF 与模拟混合信号**：天线 keepout、馈线与参考地、匹配/调谐预留、屏蔽与金属、RF 去耦；ADC/DAC、基准、高阻/漏电/Guard、Kelvin 电流检测、传感器热耦合。
-- **制造与装配**：板厂能力/线宽间距/孔环/阻焊/丝印、拼板与分板应力、细间距/BGA/QFN/E-Pad、钢网/塞孔/返修、测试点/ICT/飞针/夹具/首件。
+- **制造与装配**：板厂能力/线宽间距/孔环/阻焊、**丝印碰撞**与可读性、**焊盘安全距离**、拼板与分板应力、细间距/BGA/QFN/E-Pad、钢网/塞孔/返修、测试点/ICT/飞针/夹具/首件。
 - **规则之上的判断**：规则优先级与冲突裁决、豁免与升级、验证证据等级、DRC/ERC/仿真不等于签核、常见误区红队与教学案例。
 
 ### 2.3 规模与依据
 
-- **23 份小型规则分册、229 条规则**：P0 红线 37 条、P1 默认强规则 186 条、P2 优化 6 条。每册约 6.4–7.4K 字符，按需只读 1–3 份，不把整库倒进上下文。
+- **23 份小型规则分册、230 条规则**：P0 红线 37 条、P1 默认强规则 187 条、P2 优化 6 条。每册约 6.4–7.4K 字符，按需只读 1–3 份，不把整库倒进上下文。
 - 每条规则统一含 **适用 / 规则 / 为什么 / 边界 / 验证**（部分含量化/默认值），标题为 `PREFIX-NN [P0|P1|P2] 标题`，可引用、检索、评审。
 - 主要规则校准来自两本工程参考书（用户提供）：
   - 《PCB设计秘籍》（ADI 17 章，100 PDF 页）：接地/混合信号、E-Pad、开关电源热回路与 SW、去耦/层电容、热设计、测温、隔离电源、返修背景等；
@@ -147,7 +147,7 @@ python tools/skill_metrics.py                  # 规则数/字符数总览
 python tools/build_dist.py                     # 重建 dist/ 下的发布 ZIP
 ```
 
-- 当前结果：**PASS，229 条规则，0 error**；13 条非阻断提示均为部分分册接近 7,400 字预算。无重复/悬空 ID、无坏相对链接、无未完成占位。
+- 当前结果：**PASS，230 条规则，0 error**；14 条非阻断提示均为部分分册接近 7,400 字预算。无重复/悬空 ID、无坏相对链接、无未完成占位。
 - GitHub Actions 在每次 push / PR / tag 时自动运行以上校验并检查 `rule-index.md` 是否最新；[查看 Actions](https://github.com/taozai886/pcb-design-skill/actions)。
 - 4 个 smoke 场景的独立候选 + 匿名单裁判冒烟：skill 均值 3.9474/4、no-skill baseline 2.9583/4，**差异主要来自市电安全边界一处**（baseline 给出可打样具体数值 → HF-01），其余三题 baseline 也获 3.83–4.0。n=4、单 judge、无 holdout，**不构成统计提升证据**；详见 [`evals/smoke-report.md`](evals/smoke-report.md)。
 - 本 skill 的**跨 Agent 兼容性**来自标准 `SKILL.md` 结构 + 官方目录约定对照；完整加载/smoke 在一个真实 Agent 运行环境实测，其他客户端未逐一实机测试。正式跨模型分册消融、holdout 与真人 PCB 专家复核尚未执行。
