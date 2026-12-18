@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.1 — 2026-12-18
+
+文档与分发修订，**规则内容与 v1.0.0 相同**（23 册、229 条，未改规则 ID/正文）。
+
+- **README 改为 Agent 通用**：先写“让 Agent 安装”（可直接复制给 Agent 的自安装提示、Claude Code / Codex / GitHub Copilot 的官方 skills 目录约定、手动安装与无自动 skill 机制的 fallback），再写“这个 skill 可以做什么”（五类用法、覆盖领域、依据与边界）。不再以特定运行时命名安装方式和入口。
+- 新增可与官方文档对照的兼容性说明；诚实标明仅在真实 Agent 运行环境完成过加载/smoke，其他客户端未逐一实机测试。
+- 发布物重命名去掉运行时前缀：可安装 bundle 为 `pcb-design-1.0.1.zip`，完整源包为 `pcb-design-skill-v1.0.1.zip`；`tools/build_dist.py` 与 Release 资产同步。旧 v1.0.0 资产保留作为历史版本。
+- 没有新增/修改规则、评分或 smoke 数据；`VALIDATION.md` 记录复验结果。
+
 ## v1.0.0 — 2026-12-17
 
 初始交付，面向 **PCB 布局规则** 的 DSH skill（`name: pcb-design`）。本版本根据用户中途澄清聚焦布局规则：不做 EDA 软件操作教程/自动化，也不以流程台账替代规则；移除早期 ledger/EDA 方向草稿，仅保留其结构性经验（清晰判定、证据标签、停止条件）。

@@ -2,8 +2,8 @@
 """Build deterministic release zips into dist/ (no external dependencies).
 
 Outputs:
-  dist/pcb-design-1.0.0.dsh-skill.zip    # installable bundle: pcb-design/...
-  dist/pcb-design-skill-v1.0.0.zip       # full source: README, evals, research, tools, pcb-design
+  dist/pcb-design-<version>.zip          # installable bundle: pcb-design/...
+  dist/pcb-design-skill-v<version>.zip   # full source: README, evals, research, tools, pcb-design
 """
 from __future__ import annotations
 
@@ -13,8 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-TOP = "pcb-design-skill-v1.0.0"
-ZIP_DATE = (2026, 12, 17, 0, 0, 0)
+VERSION = "1.0.1"
+TOP = f"pcb-design-skill-v{VERSION}"
+ZIP_DATE = (2026, 12, 18, 0, 0, 0)
 
 
 def add_tree(zf: zipfile.ZipFile, source: Path, arc_root: str) -> tuple[int, int]:
@@ -37,7 +38,7 @@ def add_tree(zf: zipfile.ZipFile, source: Path, arc_root: str) -> tuple[int, int
 
 def build_skill_zip() -> Path:
     DIST.mkdir(exist_ok=True)
-    out = DIST / "pcb-design-1.0.0.dsh-skill.zip"
+    out = DIST / f"pcb-design-{VERSION}.zip"
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         add_tree(zf, ROOT / "pcb-design", "pcb-design")
     return out
@@ -45,7 +46,7 @@ def build_skill_zip() -> Path:
 
 def build_full_zip() -> Path:
     DIST.mkdir(exist_ok=True)
-    out = DIST / "pcb-design-skill-v1.0.0.zip"
+    out = DIST / f"pcb-design-skill-v{VERSION}.zip"
     files = ["README.md", "SOURCES.md", "CHANGELOG.md", "VALIDATION.md", "LICENSE", ".gitignore", ".gitattributes"]
     dirs = ["pcb-design", "evals", "research", "tools", ".github"]
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
